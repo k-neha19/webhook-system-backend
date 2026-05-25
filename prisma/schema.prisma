@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String                @id @default(uuid())
+  name         String
+  email        String                @unique
+  password     String
+  createdAt    DateTime              @default(now())
+  subscriptions WebhookSubscription[]
+}
+
+model WebhookSubscription {
+  id          String         @id @default(uuid())
+  sourceUrl   String
+  callbackUrl String
+  eventType   String
+  isActive    Boolean        @default(true)
+  secretKey   String
+  userId      String
+  createdAt   DateTime       @default(now())
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  events      WebhookEvent[]
+}
+
+model WebhookEvent {
+  id         String              @id @default(uuid())
+  payload    Json
+  status     EventStatus         @default(PENDING)
+  retryCount Int                 @default(0)
+  webhookId  String
+  createdAt  DateTime            @default(now())
+  webhook    WebhookSubscription @relation(fields: [webhookId], references: [id], onDelete: Cascade)
+}
+
+enum EventStatus {
+  PENDING
+  DELIVERED
+  FAILED
+  RETRYING
+}
