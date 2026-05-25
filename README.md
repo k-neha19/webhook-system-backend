@@ -183,11 +183,3 @@ docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
 - **Socket.IO global broadcast** — All clients receive all events; in production you'd scope this per user
 - **Prisma** — Type-safe ORM with automatic migrations; easy to swap databases
 
-## Future Improvements
-
-- Per-user Socket.IO rooms for private event streams
-- Webhook event pagination
-- Webhook health/status dashboard
-- Dead letter queue handling in RabbitMQ
-- Rate limiting per subscription
-- Email notifications for failed webhooks
